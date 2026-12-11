@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="xframe-mode" content="static" />
+  <title>XFrame · X 视频截帧（在线版）</title>
+  <meta name="description" content="打开 X / Twitter 视频链接，拖动时间轴精准定位，以最高画质播放并保存原始分辨率截图。" />
+  <meta property="og:title" content="XFrame · X 视频截帧" />
+  <meta property="og:description" content="满屏播放、拖动时间轴逐帧定位、最高画质无损 PNG 截图。在线版 + 本地代理版。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zouhao2004.github.io/xframe/" />
+  <link rel="canonical" href="https://zouhao2004.github.io/xframe/" />
+  <meta property="og:image" content="https://zouhao2004.github.io/xframe/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://zouhao2004.github.io/xframe/preview.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 24 24">
+      <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M10.2 8.9 16 12l-5.8 3.1V8.9Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="M10.5 13.5 13.5 10.5M8.6 15.9l-1.2 1.2a3.5 3.5 0 0 1-5-5l3.2-3.2a3.5 3.5 0 0 1 5 0M15.4 8.1l1.2-1.2a3.5 3.5 0 0 1 5 5l-3.2 3.2a3.5 3.5 0 0 1-5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M14 5h5v5M19 5l-8 8M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M9.7 9.2a2.4 2.4 0 1 1 3.2 2.25c-.55.22-.9.63-.9 1.25v.3M12 16.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8.4 5.9v12.2c0 .8.9 1.3 1.6.9l9.1-6.1c.6-.4.6-1.4 0-1.8L10 5c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M8.2 5.2v13.6M15.8 5.2v13.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-prev-frame" viewBox="0 0 24 24">
+      <path d="M18 6.5 9.5 12l8.5 5.5V6.5ZM6 5.5v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-next-frame" viewBox="0 0 24 24">
+      <path d="M6 6.5 14.5 12 6 17.5v-11ZM18 5.5v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M4.5 8.5h2.1l1.2-2h8.4l1.2 2h2.1A1.5 1.5 0 0 1 21 10v7.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V10a1.5 1.5 0 0 1 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="12" cy="13.4" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M15.5 8V6.5A1.5 1.5 0 0 0 14 5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.8 7.8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m16 9 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M9 4H4v5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-compress" viewBox="0 0 24 24">
+      <path d="M4 9h5V4M20 9h-5V4M15 20v-5h5M9 20v-5H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24">
+      <rect x="5" y="5" width="14" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M9 5V3.8c0-.4.3-.8.8-.8h4.4c.5 0 .8.4.8.8V5M9 10h6M9 14h6M9 18h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24">
+      <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24">
+      <path d="m13.5 3-8 10h6L10.5 21l8-10h-6l1-8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="9" cy="10" r="1.4" fill="currentColor"/>
+      <path d="m5.5 17 4.2-4 3.3 3 2.1-2 3.4 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 4.2 21 20H3L12 4.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 9v5M12 17.3v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="app is-empty" id="app">
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-orb orb-a"></span>
+      <span class="ambient-orb orb-b"></span>
+      <span class="ambient-grid"></span>
+    </div>
+
+    <header class="topbar" id="topbar">
+      <a class="brand" href="/" aria-label="XFrame 首页">
+        <span class="brand-mark"><svg class="icon"><use href="#i-logo"></use></svg></span>
+        <span class="brand-text"><strong>XFrame</strong><small>X 视频截帧</small></span>
+      </a>
+
+      <form class="url-form" id="urlForm" autocomplete="off">
+        <span class="url-leading"><svg class="icon"><use href="#i-link"></use></svg></span>
+        <input id="urlInput" type="text" inputmode="url" spellcheck="false" placeholder="粘贴 X / Twitter 视频链接" aria-label="X 视频链接" />
+        <button class="open-btn" type="submit"><span>打开</span><svg class="icon"><use href="#i-arrow"></use></svg></button>
+      </form>
+
+      <div class="top-actions">
+        <a id="downloadBtn" class="ghost-btn" href="#" hidden><svg class="icon"><use href="#i-download"></use></svg><span>下载原片</span></a>
+        <button id="helpBtn" class="icon-btn" type="button" aria-label="使用提示" title="使用提示"><svg class="icon"><use href="#i-help"></use></svg></button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="video-shell" id="videoShell" hidden>
+        <video id="video" playsinline preload="auto" referrerpolicy="no-referrer"></video>
+        <div class="video-vignette" aria-hidden="true"></div>
+
+        <div class="tweet-chip" id="tweetChip" hidden>
+          <span class="avatar-wrap">
+            <img id="avatar" alt="" referrerpolicy="no-referrer" />
+            <span id="avatarFallback" class="avatar-fallback" aria-hidden="true">X</span>
+          </span>
+          <div class="tweet-chip-copy">
+            <div class="author-line"><strong id="authorName"></strong><span id="authorHandle"></span></div>
+            <p id="tweetText"></p>
+          </div>
+          <a id="tweetLink" class="tweet-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="在 X 打开原帖" title="在 X 打开原帖"><svg class="icon"><use href="#i-external"></use></svg></a>
+        </div>
+
+        <div class="quality-pill" id="qualityPill" hidden title="当前加载的是该视频可用的最高画质">
+          <span class="quality-dot"></span><span id="qualityText">最高画质</span>
+        </div>
+
+        <div class="video-tabs" id="videoTabs" hidden></div>
+
+        <button class="big-play" id="bigPlay" type="button" aria-label="播放" hidden>
+          <span class="big-play-ring"><svg class="icon"><use href="#i-play"></use></svg></span>
+          <span class="big-play-label">播放</span>
+        </button>
+
+        <div class="buffer-spinner" id="bufferSpinner" hidden><span class="spinner"></span><span>缓冲中</span></div>
+      </div>
+
+      <section class="empty" id="empty">
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="hero-badge-dot"></span><span id="heroBadgeText">X / TWITTER VIDEO FRAME GRABBER</span></div>
+          <h1>从 X 视频里，<br /><em>截下那一帧。</em></h1>
+          <p class="hero-sub">粘贴帖子链接，拖动时间轴逐帧定位，直接保存原始分辨率的无损截图。</p>
+
+          <form class="hero-form" id="heroForm" autocomplete="off">
+            <div class="hero-input-wrap">
+              <svg class="icon hero-link-icon"><use href="#i-link"></use></svg>
+              <input id="heroInput" type="text" inputmode="url" spellcheck="false" placeholder="https://x.com/用户名/status/..." aria-label="X 视频链接" />
+              <button class="paste-btn" id="pasteBtn" type="button" title="从剪贴板粘贴" aria-label="从剪贴板粘贴"><svg class="icon"><use href="#i-clipboard"></use></svg></button>
+              <button class="hero-open" type="submit"><span>打开视频</span><svg class="icon"><use href="#i-arrow"></use></svg></button>
+            </div>
+          </form>
+          <div class="hero-hint">支持 x.com / twitter.com 帖子链接 · 自动选择最高可用画质</div>
+
+          <div class="feature-row">
+            <div class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-frame"></use></svg></span><span><strong>逐帧定位</strong><small>拖动时间轴，画面实时跟随</small></span></div>
+            <div class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-zap"></use></svg></span><span><strong>最高画质</strong><small>自动选择最高分辨率与码率</small></span></div>
+            <div class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-image"></use></svg></span><span><strong>无损截帧</strong><small>按原始分辨率保存 PNG</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="loader" id="loader" hidden>
+        <div class="loader-card">
+          <span class="loader-ring"></span>
+          <p id="loaderText">正在解析帖子…</p>
+          <small>获取最高画质视频源</small>
+        </div>
+      </section>
+
+      <section class="error-panel" id="errorPanel" hidden>
+        <div class="error-card" role="alert">
+          <span class="error-icon"><svg class="icon"><use href="#i-alert"></use></svg></span>
+          <div>
+            <h2 id="errorTitle">无法打开这个视频</h2>
+            <p id="errorText"></p>
+          </div>
+          <div class="error-actions">
+            <button id="retryBtn" class="solid-btn" type="button">重试</button>
+            <button id="changeBtn" class="ghost-action" type="button">换个链接</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="controls" id="controls">
+        <div class="timeline" id="timeline">
+          <div class="timeline-tooltip" id="timelineTooltip">00:00.00</div>
+          <div class="timeline-rail">
+            <div class="timeline-buffer" id="timelineBuffer"></div>
+            <div class="timeline-progress" id="timelineProgress"></div>
+            <div class="timeline-thumb" id="timelineThumb"></div>
+            <input id="seek" class="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="视频时间轴，拖动以定位画面" />
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-group">
+            <button id="playBtn" class="play-btn" type="button" aria-label="播放" title="播放 / 暂停 (Space)"><svg class="icon" id="playIcon"><use href="#i-play"></use></svg></button>
+            <button id="prevFrame" class="icon-btn frame-btn" type="button" aria-label="上一帧" title="上一帧 (,)"><svg class="icon"><use href="#i-prev-frame"></use></svg></button>
+            <button id="nextFrame" class="icon-btn frame-btn" type="button" aria-label="下一帧" title="下一帧 (.)"><svg class="icon"><use href="#i-next-frame"></use></svg></button>
+            <div class="timecode"><span id="currentTime">00:00.00</span><span class="time-sep">/</span><span id="duration">00:00.00</span></div>
+          </div>
+
+          <div class="control-center" id="frameHint">← → 1 秒 · Shift 5 秒 · , . 单帧</div>
+
+          <div class="control-group control-right">
+            <button id="copyBtn" class="icon-btn copy-btn" type="button" aria-label="复制当前帧" title="复制当前帧"><svg class="icon"><use href="#i-copy"></use></svg></button>
+            <button id="shotBtn" class="shot-btn" type="button" title="保存当前画面 (S)"><svg class="icon"><use href="#i-camera"></use></svg><span>截取画面</span><kbd>S</kbd></button>
+            <button id="muteBtn" class="icon-btn" type="button" aria-label="静音" title="静音 (M)"><svg class="icon" id="muteIcon"><use href="#i-volume"></use></svg></button>
+            <button id="fsBtn" class="icon-btn" type="button" aria-label="全屏" title="全屏 (F)"><svg class="icon" id="fsIcon"><use href="#i-expand"></use></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="capture-flash" id="captureFlash" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <form method="dialog" class="dialog-close-form"><button class="icon-btn" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></form>
+    <h2 id="helpTitle">使用提示</h2>
+    <p class="dialog-sub">时间轴拖动时画面会实时预览，停下即可截取。</p>
+    <div class="shortcut-grid">
+      <div><kbd>Space</kbd><span>播放 / 暂停</span></div>
+      <div><kbd>←</kbd><kbd>→</kbd><span>后退 / 前进 1 秒</span></div>
+      <div><kbd>Shift</kbd><span>配合方向键跳 5 秒</span></div>
+      <div><kbd>,</kbd><kbd>.</kbd><span>上一帧 / 下一帧</span></div>
+      <div><kbd>S</kbd><span>保存无损 PNG 截图</span></div>
+      <div><kbd>F</kbd><span>进入 / 退出全屏</span></div>
+      <div><kbd>M</kbd><span>静音 / 取消静音</span></div>
+      <div><kbd>Home</kbd><kbd>End</kbd><span>跳到开头 / 结尾</span></div>
+    </div>
+    <p class="dialog-note">如果视频一直停在缓冲中，请确认本机网络代理能够访问 <code>video.twimg.com</code>，然后重启应用。截图始终按视频原始分辨率生成，不受窗口大小影响。</p>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Generated by scripts/build-pages.mjs. Do not edit docs/ by hand. -->
+  <script src="app.js" type="module"></script>
+</body>
+</html>

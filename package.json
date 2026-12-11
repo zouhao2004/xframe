@@ -1,0 +1,14 @@
+{
+  "name": "xframe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local X / Twitter video frame grabber with precise scrubbing and lossless screenshots.",
+  "scripts": {
+    "start": "node server.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
